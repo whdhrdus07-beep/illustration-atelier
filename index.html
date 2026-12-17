@@ -436,6 +436,11 @@ body.lb-open{overflow:hidden}
 .lock-remember input{accent-color:var(--accent)}
 .lock-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#5F6A85;letter-spacing:.2px}
 .lock-foot code{font-size:10.5px;color:#7F8AA6}
+
+body:not(.unlocked) #atelierSyncBtn,
+body:not(.unlocked) #atelierSyncModal,
+body:not(.unlocked) .toast{display:none !important}
+
 /* ===== 운영자 배지 / 헤더 ===== */
 .op-pill{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;
   font-size:11px;font-weight:800;letter-spacing:.3px;color:#101422;background:linear-gradient(180deg,#E7D75F,#D9C648)}
