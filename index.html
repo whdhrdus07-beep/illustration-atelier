@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>일러스트 아틀리에 · 소년찬가 작가 도감·화풍 분석</title>
+<meta name="description" content="텀블벅 [소년찬가] 창작 일러스트 앤솔로지 13인 작가의 화풍·컬러·구도·조명을 정리한 김경환 님 전용 일러스트 아틀리에.">
+<meta name="theme-color" content="#0E1119">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161B2A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
+<script>
+  (function(){
+    try{
+      var t = localStorage.getItem('ia.theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }catch(e){}
+  })();
+</script>
+<style>
+:root{
+  --bg:#0E1119;
+  --bg-2:#141926;
+  --card:#161C2B;
+  --card-2:#1D2537;
+  --text:#F2F4FA;
+  --text-2:#BCC5DB;
+  --muted:#7F8AA6;
+  --line:#27314A;
+  --accent:#93A7FF;
+  --accent-2:#6B7BE0;
+  --accent-soft:rgba(147,167,255,.15);
+  --lemon:#E7D75F;
+  --green:#4CD98B;
+  --red:#FF6B6B;
+  --radius:16px;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+html[data-theme="light"]{
+  --bg:#F5F4EF;
+  --bg-2:#EAE8E0;
+  --card:#FFFFFF;
+  --card-2:#F8F7F2;
+  --text:#1A1D26;
+  --text-2:#48506A;
+  --muted:#79809A;
+  --line:#DCD9CD;
+  --accent:#5366C8;
+  --accent-2:#3E4FA8;
+  --accent-soft:rgba(83,102,200,.12);
+  --lemon:#B9A61B;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:92px;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font-family:inherit;color:inherit}
+
+/* Family bar */
+.family-bar{
+  background:var(--bg-2);
+  border-bottom:1px solid var(--line);
+  padding:8px 14px;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.family-bar::-webkit-scrollbar{display:none}
+.family-link{
+  flex:0 0 auto;
+  font-size:12px;
+  font-weight:600;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color:var(--text-2);
+  background:var(--card);
+  white-space:nowrap;
+}
+.family-link.active{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+
+/* Header */
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.hero{
+  padding:24px 0 12px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.hero h1{margin:0;font-size:23px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.hero p{margin:7px 0 0;color:var(--text-2);font-size:13.5px;max-width:640px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.theme-btn,.ghost-btn{
+  border:1px solid var(--line);
+  background:var(--card);
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:6px 0 14px;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:0 0 auto;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text-2);
+  padding:9px 14px;
+  border-radius:12px;
+  font-size:13.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.tab-btn.active{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#101422;
+}
+.panel{display:none}
+.panel.active{display:block}
+
+/* Toolbar */
+.toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+  align-items:center;
+}
+.search-input{
+  flex:1 1 220px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:13.5px;
+}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text-2);
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.chip.active{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.count-line{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+
+/* Artist grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:12px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h3{margin:0;font-size:16.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.badge{
+  font-size:11.5px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  white-space:nowrap;
+}
+.one-line{font-size:13.5px;color:var(--text-2);margin:0}
+.quote-line{font-size:12.5px;color:var(--muted);margin:0;font-style:italic}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.sw{
+  width:54px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.16);
+  position:relative;
+  cursor:pointer;
+  padding:0;
+}
+.sw span{
+  position:absolute;left:-3px;right:-3px;bottom:-16px;font-size:9.5px;text-align:center;color:var(--text-2);opacity:.85;
+  font-family:var(--mono);white-space:nowrap;letter-spacing:-.2px;
+}
+.swatches{padding-bottom:18px;gap:8px;row-gap:24px}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{
+  font-size:11.5px;
+  padding:2px 8px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color:var(--text-2);
+  background:var(--card-2);
+}
+.detail{
+  font-size:12.5px;
+  color:var(--text-2);
+  background:var(--card-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  display:grid;
+  gap:4px;
+}
+.detail b{color:var(--text);font-weight:700}
+.note{font-size:12.5px;color:var(--text-2);margin:0}
+.note b{color:var(--text)}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.link-pill{
+  font-size:11.5px;
+  font-weight:600;
+  padding:4px 9px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color:var(--accent);
+  background:var(--card-2);
+}
+.card-actions{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line);
+  background:var(--card-2);
+  padding:7px 11px;
+  border-radius:10px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#101422}
+.btn.danger{color:var(--red)}
+.btn.star-on{border-color:var(--lemon);color:var(--lemon)}
+.memo-wrap{display:none}
+.memo-wrap.open{display:block}
+.memo-wrap textarea{
+  width:100%;
+  min-height:66px;
+  resize:vertical;
+  background:var(--card-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 11px;
+  font-size:12.5px;
+}
+.memo-save{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* Boxes / analysis */
+.box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:14px;
+}
+.box h3{margin:0 0 10px;font-size:16px}
+.box h4{margin:16px 0 6px;font-size:13.5px;color:var(--accent)}
+.box p,.box li{font-size:13px;color:var(--text-2);margin:6px 0}
+.box ul{margin:6px 0;padding-left:18px}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.stat{
+  flex:1 1 120px;
+  background:var(--card-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+}
+.stat .k{font-size:11.5px;color:var(--muted)}
+.stat .v{font-size:15px;font-weight:800;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:11.5px;white-space:nowrap}
+td b{color:var(--text)}
+.table-scroll{overflow-x:auto}
+.bar-row{display:grid;grid-template-columns:minmax(120px,160px) 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px;color:var(--text-2)}
+.bar-row > span:first-child{white-space:normal}
+.bar{height:8px;background:var(--card-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--lemon))}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pill-list{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.chk{
+  display:flex;gap:9px;align-items:flex-start;
+  border:1px solid var(--line);
+  background:var(--card-2);
+  border-radius:12px;
+  padding:9px 11px;
+  margin-bottom:7px;
+  cursor:pointer;
+  font-size:12.5px;
+  color:var(--text-2);
+}
+.chk input{margin-top:3px;accent-color:var(--accent);width:15px;height:15px}
+
+/* Forms */
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:4px}
+.field input,.field textarea,.field select{
+  width:100%;
+  background:var(--card-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 11px;
+  font-size:13.5px;
+}
+.field textarea{min-height:84px;resize:vertical}
+.drawer-item{
+  border:1px solid var(--line);
+  background:var(--card-2);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:8px;
+}
+.drawer-item h4{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.drawer-item p{margin:3px 0;font-size:12.5px;color:var(--text-2);white-space:pre-line}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:76px;
+  transform:translateX(-50%) translateY(16px);
+  background:#1f2735;
+  color:#fff;
+  border:1px solid var(--accent);
+  padding:9px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  opacity:0;
+  pointer-events:none;
+  transition:.18s;
+  z-index:9999;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Sync widget */
+#atelierSyncBtn{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:9990;
+  border:1px solid var(--accent);
+  background:var(--card);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 10px 26px rgba(0,0,0,.4);
+  cursor:pointer;
+}
+#atelierSyncModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9995;
+  background:rgba(0,0,0,.6);
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+#atelierSyncModal.open{display:flex}
+.as-card{
+  width:100%;
+  max-width:380px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+}
+.as-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.as-title{font-weight:800;font-size:16px}
+.as-close{border:none;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.as-desc{font-size:13px;color:var(--text-2);margin:0 0 12px}
+.as-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);margin-bottom:10px}
+.as-btn{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);font-weight:700;cursor:pointer;margin-bottom:8px}
+.as-btn.up{background:var(--accent);border-color:var(--accent);color:#101422}
+.as-status{font-size:12.5px;min-height:18px;margin-top:4px}
+footer.foot{color:var(--muted);font-size:12px;padding:18px 0 8px;border-top:1px solid var(--line);margin-top:20px}
+</style>
+</head>
+<body>
+<nav class="family-bar" aria-label="패밀리 사이트">
+  <a class="family-link" href="https://whdhrdus07-beep.github.io/free-hub/">🎁 화니의 무료 한정 허브</a>
+  <a class="family-link" href="https://whdhrdus07-beep.github.io/buildit-hub/">🗺️ 빌드잇 허브</a>
+  <a class="family-link" href="https://whdhrdus07-beep.github.io/cut-atelier/">🎬 컷 아틀리에</a>
+  <a class="family-link" href="https://whdhrdus07-beep.github.io/ai-atelier/">🧠 AI 아틀리에</a>
+  <a class="family-link" href="https://whdhrdus07-beep.github.io/beauty-atelier/">🧴 뷰티 아틀리에</a>
+  <a class="family-link" href="https://whdhrdus07-beep.github.io/font-atelier/">🔤 폰트 아틀리에</a>
+  <a class="family-link" href="https://whdhrdus07-beep.github.io/review-atelier/">✍️ 후기 아틀리에</a>
+  <a class="family-link active" href="https://whdhrdus07-beep.github.io/illustration-atelier/">🎨 일러스트 아틀리에</a>
+  <a class="family-link" href="https://blog.naver.com/whdhrdus07" target="_blank" rel="noopener noreferrer">📝 블로그</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>🎨 일러스트 아틀리에</h1>
+      <p>텀블벅 [소년찬가] 창작 일러스트 앤솔로지 13인 작가의 화풍·컬러·구도·조명을 한 장씩 뜯어 본 도감. 취향에 맞는 작가를 찾고, AI 프롬프트로 옮겨 그려 보는 데 씁니다.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="ghost-btn" href="https://tumblbug.com/childhymn1010" target="_blank" rel="noopener noreferrer">📕 프로젝트 페이지</a>
+      <button class="theme-btn" id="themeBtn" type="button">🌗 테마 전환</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="book" type="button">🖼️ 참여 일러스트레이터 도감</button>
+    <button class="tab-btn" data-tab="analysis" type="button">🔍 화풍·컬러·구도 분석</button>
+    <button class="tab-btn" data-tab="drawer" type="button">🗄️ 내 레퍼런스 서랍</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <section id="tab-book" class="panel active">
+    <div class="toolbar">
+      <input id="artistSearch" class="search-input" type="search" placeholder="작가·키워드 검색 (예: 메카, 누아르, 파스텔, 로우앵글, 무기)">
+      <button class="btn" id="favOnlyBtn" type="button">⭐ 즐겨찾기만</button>
+    </div>
+    <div class="chip-row" id="tagChips"></div>
+    <p class="count-line" id="countLine"></p>
+    <div class="grid" id="artistGrid"></div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="tab-analysis" class="panel">
+    <div class="box">
+      <h3>📕 프로젝트 한눈에</h3>
+      <div class="stat-row">
+        <div class="stat"><div class="k">모인 금액</div><div class="v">2,960,000원</div></div>
+        <div class="stat"><div class="k">달성률</div><div class="v">246%</div></div>
+        <div class="stat"><div class="k">후원자</div><div class="v">112명</div></div>
+        <div class="stat"><div class="k">남은 기간</div><div class="v">1일 (12-18 마감)</div></div>
+      </div>
+      <p>목표 1,200,000원 · 펀딩 2026.11.27 ~ 12.18 · 결제 12.19 · 발송 시작 2027.01.18 예정. 구성은 앤솔로지 1권 20,000원, 굿즈 세트(달력·앤솔로지·엽서 13장·안경닦이·포스터) 38,000원.</p>
+      <p>첫 장은 13인 모두가 같은 주제 <b>무기</b>를 그리고, 그 뒤 페이지에서는 각자 생각하는 소년을 자유롭게 펼치는 구조입니다. 그래서 작가별 카드에서 무기 해석이 화풍만큼 중요한 열쇠가 됩니다.</p>
+    </div>
+
+    <div class="box">
+      <h3>🧬 화풍 계열 4분류</h3>
+      <p>13인을 채색 방식과 그림의 목적(작화·페인팅·그래픽·코믹)으로 나눠 보면 네 갈래로 깔끔하게 갈립니다.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>계열</th><th>작가</th><th>공통 특징</th><th>한 줄</th></tr></thead>
+          <tbody>
+            <tr><td><b>① 애니메 작화형</b></td><td>3O · ACID · 마윶 · 진호</td><td>얇은 하드엣지 선, 플랫 셀 채색, 원근과 카메라 워크</td><td>한 장이 곧 애니메이션 키비주얼</td></tr>
+            <tr><td><b>② 페인터리 세미리얼</b></td><td>김틸린 · 시신 · 윤서오</td><td>붓 터치 남기는 두꺼운 채색, 강한 광원, 로우키</td><td>빛으로 분위기를 만드는 쪽</td></tr>
+            <tr><td><b>③ 그래픽·포스터형</b></td><td>hiro · 깨갱 · 꽉찬</td><td>색 수를 극단으로 줄임, 여백·타이포·UI 프레임</td><td>그림보다 한 장의 인쇄물</td></tr>
+            <tr><td><b>④ 코믹·데코형</b></td><td>짜잔 · 쪼모이 · 채채</td><td>말풍선·효과음·과장, 장식 요소와 개그</td><td>웃고 읽는 그림</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>🎨 컬러 톤 분포</h3>
+      <p>전체적으로 쿨톤이 우세하고, 따뜻한 색은 주로 빛(역광·조명)으로만 들어옵니다. 파스텔과 저채도가 많아 경환 님 취향과 겹치는 지점이 넓습니다.</p>
+      <div class="bar-row"><span>쿨톤 (블루·라일락)</span><div class="bar"><i style="width:46%"></i></div><span>6인</span></div>
+      <div class="bar-row"><span>웜톤 (레드·브라운)</span><div class="bar"><i style="width:31%"></i></div><span>4인</span></div>
+      <div class="bar-row"><span>제한 3색·모노</span><div class="bar"><i style="width:23%"></i></div><span>3인</span></div>
+      <div class="two-col" style="margin-top:10px">
+        <div>
+          <h4>쿨톤 진영</h4>
+          <div class="pill-list">
+            <span class="tag">3O 라일락+레몬</span><span class="tag">마윶 블루그레이+코랄</span><span class="tag">윤서오 코발트</span><span class="tag">진호 네이비+빙하</span><span class="tag">ACID 흑백+네온핑크</span><span class="tag">채채 청보라+애시드그린</span>
+          </div>
+        </div>
+        <div>
+          <h4>웜톤·제한색 진영</h4>
+          <div class="pill-list">
+            <span class="tag">김틸린 와인레드</span><span class="tag">시신 크림+주황</span><span class="tag">짜잔 모카</span><span class="tag">쪼모이 올리브브라운</span><span class="tag">hiro 레드 3색</span><span class="tag">깨갱 흑연+흰 여백</span><span class="tag">꽉찬 올리브+적갈</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>📐 구도·시점 패턴</h3>
+      <ul>
+        <li><b>로우앵글 스케일 대비</b> — 3O. 거대 메카를 프레임 가득 채우고 소년을 하단에 작게 두어 크기 차이로 감정을 만듭니다.</li>
+        <li><b>프레임 안 프레임(UI·창)</b> — 꽉찬(CCTV·도어락), 채채(만화 컷·가격 태그). 화면 속 화면이 시점을 한 번 더 비틉니다.</li>
+        <li><b>아이레벨 클로즈업</b> — ACID, 김틸린. 얼굴과 손을 가까이 붙여 표정과 소품에 시선을 고정.</li>
+        <li><b>부감·군중 속 한 사람</b> — 마윶. 계단과 사람들 사이에 이질적인 존재를 놓아 소외와 초점을 동시에.</li>
+        <li><b>정면 대칭·레이어 합성</b> — 진호. 거대한 반투명 인물 뒤에 소년을 세워 내면을 시각화.</li>
+        <li><b>여백 미니멀</b> — 깨갱. 흰 종이 90%를 비우고 한 점만 남겨 문장처럼 읽히게.</li>
+        <li><b>만화 컷 분할</b> — 쪼모이, 채채. 말풍선과 효과음으로 시간과 대사를 한 장에 담습니다.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>💡 조명 패턴</h3>
+      <div class="two-col">
+        <div>
+          <h4>빛을 세게 쓰는 쪽</h4>
+          <p><b>김틸린</b> 붉은 방의 단일 스포트, <b>시신</b> 뒤에서 터지는 역광, <b>윤서오</b> 눈발에 섞인 차가운 발광, <b>3O</b> 격납고의 차가운 림라이트. 공통적으로 얼굴 한쪽만 남기고 어둠에 넘깁니다.</p>
+        </div>
+        <div>
+          <h4>빛을 지우는 쪽</h4>
+          <p><b>hiro·ACID·짜잔·깨갱</b>은 그림자를 그라데이션 대신 색면으로 끊습니다. 빛의 방향보다 인쇄물처럼 평평한 면이 우선이라, 색 배치 자체가 조명 역할을 합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>📊 13인 비교 매트릭스</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>작가</th><th>계열</th><th>선</th><th>채색</th><th>구도</th><th>톤</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>✨ 경환 님 취향과 만나는 지점</h3>
+      <p>파스텔 수채풍 미소년, 원신 벤티, 오지·교복, 리미널·드림코어가 기준선입니다. 13인 중 절반 이상이 이 선에 바로 걸립니다.</p>
+      <ul>
+        <li><b>파스텔 수채</b> — 마윶(블루그레이에 코랄 한 점), 진호(빙하색 수채 질감), 짜잔(모카 단색조). 물러진 색을 겹쳐 쓰는 방식이 그대로 참고됩니다.</li>
+        <li><b>미소년·중성</b> — ACID(중성적 소년을 메카닉으로 재해석), 시신(순수와 위협을 한 얼굴에), 마윶(인외 소년).</li>
+        <li><b>교복·제복</b> — 꽉찬(녹색 셔츠·타이·반바지 교복), 3O(파일럿 슈트), 김틸린(와이셔츠·타이).</li>
+        <li><b>리미널·드림코어</b> — 3O(사람 없는 격납고와 우주), 꽉찬(CCTV로 본 빈 복도와 문), 마윶(낯선 도시 계단), 진호(별과 달이 뜬 초현실 공간), 깨갱(아무것도 없는 흰 방).</li>
+        <li><b>벤티를 닮은 커버</b> — 커버 소년의 청록 머리와 호박색 눈동자. 프로젝트 첫인상이 그 쪽이라면 3O·ACID·마윶 순으로 취향에 가깝습니다.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>📌 배워 둘 레퍼런스 포인트</h3>
+      <div id="learnWrap"></div>
+      <button class="btn" id="resetLearnBtn" type="button">체크 초기화</button>
+    </div>
+
+    <div class="box">
+      <h3>👥 함께한 사람들</h3>
+      <ul>
+        <li><b>교자</b> — 총무·운영 보조. X <a href="https://x.com/gyoja24" target="_blank" rel="noopener noreferrer">@gyoja24</a></li>
+        <li><b>LB</b> — 타이포그래피. X·Instagram <a href="https://x.com/lb_folio" target="_blank" rel="noopener noreferrer">@lb_folio</a></li>
+        <li><b>소년찬가 팀 계정</b> — X <a href="https://x.com/childhymn" target="_blank" rel="noopener noreferrer">@childhymn</a>. 일러스트·애니메이션 업계 프로작가와 전공생, PD가 모인 팀입니다.</li>
+      </ul>
+      <p style="margin-top:10px;color:var(--muted)">작가 원화는 저작권 때문에 이 페이지에 넣지 않았습니다. 카드의 링크로 각 작가 계정과 프로젝트 페이지에서 직접 보세요.</p>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="tab-drawer" class="panel">
+    <div class="box">
+      <h3>➕ 레퍼런스 추가</h3>
+      <p style="margin-top:0">내가 좋아하는 작가·화풍·기법을 직접 적어 두는 서랍입니다. 저장은 이 브라우저에, 백업은 🔄 동기화로.</p>
+      <input type="hidden" id="dEditId">
+      <div class="field"><label>작가 / 출처</label><input id="dName" placeholder="예: 마윶 / X @mayuT24"></div>
+      <div class="field"><label>화풍 한 줄</label><input id="dStyle" placeholder="예: 블루그레이 배경에 코랄 림라이트, 인외 소년"></div>
+      <div class="field"><label>링크</label><input id="dLink" placeholder="https://"></div>
+      <div class="field"><label>태그 (쉼표로 구분)</label><input id="dTags" placeholder="파스텔, 수채, 인외, 림라이트"></div>
+      <div class="field"><label>메모</label><textarea id="dMemo" placeholder="따라 해보고 싶은 부분, 저장한 이유, 프롬프트에 넣을 단어 등"></textarea></div>
+      <div class="card-actions">
+        <button class="btn primary" id="dSaveBtn" type="button">저장</button>
+        <button class="btn" id="dCancelBtn" type="button">수정 취소</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="drawerSearch" class="search-input" type="search" placeholder="서랍 검색 (작가·태그·메모)">
+    </div>
+    <div id="drawerList"></div>
+  </section>
+
+  <footer class="foot">
+    텀블벅 [소년찬가] 창작 일러스트 앤솔로지 · 13인 작가 분석 · 2026-12-17 정리<br>
+    화풍 서술은 공개된 작품 이미지를 보고 쓴 감상이며, 작가의 공식 설명과 다를 수 있습니다.
+  </footer>
+</div>
+
+<div id="toast" class="toast">복사했어요</div>
+
+<button id="atelierSyncBtn" type="button" title="구글 시트 공용 동기화">🔄 동기화</button>
+<div id="atelierSyncModal" role="dialog" aria-modal="true" aria-label="아틀리에 공용 동기화">
+  <div class="as-card">
+    <div class="as-head">
+      <div class="as-title">🔄 아틀리에 공용 동기화</div>
+      <button class="as-close" id="asClose" type="button">✕</button>
+    </div>
+    <p class="as-desc">현재 사이트(<b>illustration-atelier</b>)의 즐겨찾기·메모·레퍼런스 서랍을 구글 시트에 저장하거나 다른 기기에서 불러옵니다.</p>
+    <input id="asPin" class="as-input" type="password" inputmode="numeric" placeholder="동기화 PIN 입력 (한 번만 입력)">
+    <button id="asUpload" class="as-btn up" type="button">⬆️ 내 기기 → 클라우드 저장</button>
+    <button id="asDownload" class="as-btn down" type="button">⬇️ 클라우드 → 내 기기 불러오기</button>
+    <div id="asStatus" class="as-status"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ARTISTS = [
+    {
+      id:"3o", name:"3O", family:"애니메 작화형",
+      oneLiner:"거대로봇과 소년의 크기 차이로 감정을 만드는 SF 작화파",
+      quote:"연출과 스토리텔링에 큰 관심. 애니메이션을 공부하고 있습니다.",
+      palette:["#C0C8E3","#7E83B9","#DBD258","#EDEBE4","#3A3B52"],
+      tags:["거대로봇","파일럿","우주","성장","로우앵글","색면분할","애니메이션"],
+      line:"가늘고 각진 하드엣지. 기계는 직선, 인체는 애니메 작화 라인.",
+      color:"플랫 셀 채색과 단단한 색면 분할. 라일락 그림자에 레몬옐로우 포인트.",
+      comp:"로우앵글로 메카를 프레임 가득, 소년은 하단에 작게. 난간과 케이블로 프레임 안 프레임.",
+      light:"차가운 림라이트와 스포트라이트, 어두운 격납고 배경.",
+      note:"흰 파일럿 슈트 소년이 거대한 메카 헤드 앞 난간에 기대선 한 장, 레몬옐로우와 라일락 색면으로 갈린 판넬 앞 소년 한 장.",
+      weapon:"거대로봇은 누구나 꿈꾸는 낭만적인 무기. 로봇과 소년이 파트너가 되는 순간을 그렸습니다.",
+      links:[{t:"X @0star0win0ing",u:"https://x.com/0star0win0ing"},{t:"Instagram",u:"https://www.instagram.com/0star0win0ing/"}],
+      prompt:"anime key visual, teenage boy in white pilot suit, giant white and periwinkle mecha head behind him, low angle, hangar cables, hard-edged cel shading, cool rim light, periwinkle lavender palette with lemon yellow accent, cinematic scale contrast"
+    },
+    {
+      id:"acid", name:"ACID", family:"애니메 작화형",
+      oneLiner:"메카닉과 타이포를 얹어 병기화된 소년을 디자인하는 애니메이터",
+      quote:"animator & illustrator · CREATe ANimation",
+      palette:["#1D1D1F","#E9E8E9","#FF2D78","#B0B4B8","#2FD8C5"],
+      tags:["메카닉","중성적소년","병기","사이버","타이포그래피","하프톤","색수차"],
+      line:"굵고 자신 있는 검정 라인. 로고처럼 정리된 실루엣.",
+      color:"흑백 위에 마젠타 네온. 하프톤 도트와 RGB 색수차로 인쇄·화면 질감.",
+      comp:"캐릭터 전신을 대각으로 눕히고 큰 타이포를 배경에 깔아 포스터처럼.",
+      light:"광택 하이라이트와 검은 그림자로 재질만 살리고 배경은 평평하게.",
+      note:"기계 범고래 형상의 병기 KETOS ORCA에 올라탄 소년. CHARACTER 01, KETOS ORCA 같은 대형 레터링이 그림의 절반을 차지합니다.",
+      weapon:"미숙한 소년의 중성적 매력을 메카닉으로 재해석. 길들여지는 과정에서 정체성이 병기의 이름으로 바뀝니다.",
+      links:[{t:"X @OAcid79152",u:"https://x.com/OAcid79152"}],
+      prompt:"anime mecha character design, androgynous boy in black and magenta suit, riding a mechanical orca weapon, giant typography layout, halftone dots, chromatic aberration, glossy highlights, monochrome with hot pink neon"
+    },
+    {
+      id:"hiro", name:"hiro", family:"그래픽·포스터형",
+      oneLiner:"레드 3색 스크린프린트로 전쟁과 소년병을 찍어내는 만화가",
+      quote:"출판만화와 웹툰을 그립니다. 주력 장르는 드라마·미스테리.",
+      palette:["#C62D24","#1A140F","#EFE7D4","#7A2418","#B0A08C"],
+      tags:["소년병","반전","영화포스터","3색인쇄","그레인","드라마"],
+      line:"굵은 잉크 라인과 거친 입자. 형태를 선으로만 정리.",
+      color:"빨강·검정·크림 세 색만 사용. 명암도 색면으로 처리.",
+      comp:"얼굴 클로즈업 옆에 권총을 겹쳐 네거티브 스페이스로 프레임을 가릅니다.",
+      light:"그라데이션 없음. 인쇄물의 평평한 면과 종이 질감.",
+      note:"검은 머리 소년의 옆얼굴과 손에 든 권총. 크림색 여백이 인물의 절반을 지워 버리는 구성.",
+      weapon:"소년과 무기의 조합에서 소년병을 떠올렸습니다. 어린 소년이 무기처럼 다뤄진 역사를 비판적으로 담았습니다.",
+      links:[{t:"X @hirowithu",u:"https://x.com/hirowithu"}],
+      prompt:"screenprint poster illustration, boy profile with handgun, three-color red black cream, heavy grain, negative space, ink line art, anti-war film poster homage"
+    },
+    {
+      id:"kimtilin", name:"김틸린", family:"페인터리 세미리얼",
+      oneLiner:"붉은 방의 단일 광원으로 흑발안경 소년의 일탈을 그리는 화가",
+      quote:"흑발안경을 좋아하세요...",
+      palette:["#370709","#550D11","#A57B5A","#1F0E0C","#D9B98C"],
+      tags:["흑발안경","누아르","일탈","카메라","붓터치","로우키"],
+      line:"선을 남기지 않고 면으로 쌓는 페인터리. 손끝에 붓 터치가 남습니다.",
+      color:"와인레드 한 색을 어둠까지 늘려 씀. 살색만 밝게 떠오릅니다.",
+      comp:"정면 클로즈업, 앉은 자세로 시선을 아래에서 위로. 소품(카메라)을 화면 중앙에.",
+      light:"붉은 방 한쪽에서 떨어지는 단일 스포트. 얼굴 반쪽만 남기고 어둠에 넘깁니다.",
+      note:"헤드폰을 쓰고 카메라를 든 소년이 손가락 욕을 하며 앉아 있는 장면. 붉은 방과 어두운 책장이 배경.",
+      weapon:"하지 말라는 것을 지켜보는 장면의 자극이 중독이 된다는 해석. 손에 남은 기록물이 이방인 소년의 무기입니다.",
+      links:[{t:"X @Eriny0214",u:"https://x.com/Eriny0214"}],
+      prompt:"painterly anime portrait, black-haired boy with glasses and headphones holding a compact camera, deep wine red room, single spotlight, low-key lighting, visible brush strokes, rebellious expression"
+    },
+    {
+      id:"kkaeng", name:"깨갱", family:"그래픽·포스터형",
+      oneLiner:"흰 여백에 한 점만 남겨 마그리트처럼 비트는 컨셉 작가",
+      quote:"아름답고 불편한 것들을 그립니다.",
+      palette:["#FCFEFE","#C6C7C7","#2F2F2B","#8E8C88","#5B5955"],
+      tags:["이미지의배반","마그리트","여백","흑연","아이러니","컨셉"],
+      line:"연필로 빠르게 갈긴 스크리블. 정리가 아니라 흔적으로 형태를 만듭니다.",
+      color:"사실상 무채색. 종이의 흰색이 가장 큰 색.",
+      comp:"화면 90퍼센트가 여백. 사물 하나와 손글씨 한 줄만 중앙에.",
+      light:"빛 없음. 대신 여백의 밝기가 시선을 잡습니다.",
+      note:"흰 바탕에 흑연으로 그린 칼 한 자루, 아래에 손글씨 프랑스어 문장. 이미지의 배반을 패러디한 구성.",
+      weapon:"무상(無償)을 떠올렸습니다. 재현과 실재 사이의 간극을 독자가 직접 채우길 바라며 마그리트를 빌렸습니다.",
+      links:[{t:"X @WOOBARKX",u:"https://x.com/WOOBARKX"},{t:"Instagram",u:"https://www.instagram.com/woobarkx/"}],
+      prompt:"minimal conceptual illustration, single sketched knife on white paper, graphite scribble, handwritten cursive caption, huge negative space, Magritte homage, quiet and unsettling"
+    },
+    {
+      id:"kkwakchan", name:"꽉찬", family:"그래픽·포스터형",
+      oneLiner:"CCTV 화면 안에 호러를 세팅하는 연출형 일러스트레이터",
+      quote:"좋아하는 것만 그립니다 ^^b",
+      palette:["#303C2B","#7B4233","#E5D8B8","#1B130E","#4A4432"],
+      tags:["CCTV","도어락","호러","교복","흉기","UI연출"],
+      line:"선은 얇게 두고 색면과 UI 그래픽으로 정보를 얹습니다.",
+      color:"저채도 올리브와 적갈. 피만 붉게 튀고 나머지는 탁하게.",
+      comp:"둥근 CCTV 렌즈 프레임 안에 인물, 옆에 열화상·미니맵·REC 같은 정보 패널.",
+      light:"형광등 같은 평평한 빛. 그림자보다 색 번짐으로 공간을 표현.",
+      note:"빨간 문 앞 복도에서 피 묻은 교복 차림 소년이 못 박힌 방망이를 든 장면. 화면 전체가 보안 카메라 UI입니다.",
+      weapon:"영화의 한 장면에서 받은 영감. CCTV 너머의 평온한 표정과 피 묻은 도끼의 이질감을 그대로 옮겼습니다.",
+      links:[{t:"X @axoxuxlll_00",u:"https://x.com/axoxuxlll_00"}],
+      prompt:"horror scene framed as CCTV footage, teenage boy in green school uniform holding a nail-studded bat, blood stains, red door and corridor, security UI overlay with REC and heat map, muted olive and rust palette"
+    },
+    {
+      id:"mayu", name:"마윶", family:"애니메 작화형",
+      oneLiner:"도시 한복판에 인외 소년을 세우는 웹툰 작화파",
+      quote:"인외남 러프페이퍼. 인외남과 배경을 사랑하고 있습니다.",
+      palette:["#958CA4","#505577","#ADBCCE","#E8846F","#223450"],
+      tags:["인외","천사","날개","도시","군중","림라이트","관계"],
+      line:"매끈한 애니메 라인에 배경은 원근선을 살려 정교하게.",
+      color:"블루그레이로 전체를 깔고 코랄빛 림라이트 한 줄로 온도를 바꿉니다.",
+      comp:"부감으로 계단과 군중을 깔고, 앞쪽 인물 실루엣 사이로 주인공을 배치.",
+      light:"해질녘 역광. 인물 테두리에만 코랄색 빛이 돕니다.",
+      note:"도심 계단을 걷는 날개 달린 소년. 앞사람들은 검은 실루엣으로 지워 주인공만 남깁니다.",
+      weapon:"한쪽 날개가 기능하지 못하는 천사와 그를 고쳐 준 엔지니어의 관계. 채워 주는 쪽의 선의가 아닌 호기심이 이야기를 굴립니다.",
+      links:[{t:"X @mayuT24",u:"https://x.com/mayuT24"}],
+      prompt:"anime webtoon scene, winged boy walking down city stairs among commuters, foreground silhouettes, blue gray palette with coral rim light, sunset backlight, soft painterly background, lonely urban mood"
+    },
+    {
+      id:"seeshin", name:"시신 / Seeshin", family:"페인터리 세미리얼",
+      oneLiner:"인류와 과학을 소년 둘로 나눠 그리는 세미리얼 화가",
+      quote:"상상할 수 있는 모든 것을 그립니다. 자연과 인간과 과학을 사랑합니다.",
+      palette:["#E6DDCC","#A23D28","#141313","#543C39","#D96A2B"],
+      tags:["인류","과학","세포","이중주","역광","세미리얼"],
+      line:"윤곽을 지우고 덩어리로 그리는 회화적 터치. 천 주름이 특히 살아 있습니다.",
+      color:"크림색 천과 주황빛 살, 검정 그림자. 색이 적은데 온도는 뜨겁습니다.",
+      comp:"두 인물을 화면 가득 교차 배치. 한 명은 정면, 한 명은 테이프로 눈을 가림.",
+      light:"뒤에서 터지는 역광. 옷자락과 머리카락 끝이 타오르듯 빛납니다.",
+      note:"회색 머리 소년과 눈을 검게 가린 후드 소년, 그리고 붉은 세포 모양이 떠다니는 구성. 컵과 빨대 같은 생활 소품이 대비를 만듭니다.",
+      weapon:"가장 무기다운 존재는 의도를 가진 도구라는 해석. 인류가 스스로 최고의 무기가 된 뒤 무엇을 할지 묻습니다.",
+      links:[{t:"X @seeshin_see",u:"https://x.com/seeshin_see"},{t:"Instagram",u:"https://www.instagram.com/seeshin_see/"}],
+      prompt:"semi-realistic painterly illustration, two boys backlit, one with gray hair and orange eye, one hooded with black tape over eyes, cream fabric and ember orange, floating red cells, strong backlight glow, dark background"
+    },
+    {
+      id:"yuneo", name:"윤서오", family:"페인터리 세미리얼",
+      oneLiner:"코발트 한 색으로 밤과 미소를 동시에 그리는 작가",
+      quote:"사람이 사람을 도와 성장하는 이야기를 좋아합니다.",
+      palette:["#1C438E","#245EA1","#C6D8EB","#1B2A53","#0A0C17"],
+      tags:["저격수","전쟁","아이와무기","미소","밤","발광"],
+      line:"형태는 부드럽게 뭉개고 하이라이트만 날카롭게.",
+      color:"코발트블루 단색조. 흰색을 빛으로만 씁니다.",
+      comp:"인물과 총을 대각으로 크게 배치. 총열이 화면을 가로질러 시선을 끕니다.",
+      light:"눈발에 섞인 푸른 발광과 뒤쪽 광원. 얼굴은 밝게, 배경은 깊게.",
+      note:"흰 털 후드 소년이 대형 저격소총을 안고 눈을 감은 채 웃는 장면. 밤 숲과 눈발이 배경.",
+      weapon:"전쟁에 관심을 두면서 아이와 무기의 관계를 다뤘습니다. 어두운 분위기 대신 웃는 얼굴을 가득 그렸습니다.",
+      links:[{t:"X @seoo_0228",u:"https://x.com/seoo_0228"}],
+      prompt:"painterly anime illustration, boy in white fur hood hugging a large sniper rifle, eyes closed and smiling, snowy night forest, cobalt blue monochrome, glowing particles, soft bloom, comforting yet uneasy"
+    },
+    {
+      id:"jinho", name:"진호", family:"애니메 작화형",
+      oneLiner:"거인과 별을 레이어로 겹쳐 성장을 그리는 청량 작화파",
+      quote:"그림을 그리고 있습니다. 진호입니다.",
+      palette:["#0F2241","#37629A","#C6D9E7","#8BC2DA","#EDE9ED"],
+      tags:["성장","상처","활과화살","달","거인","레이어합성"],
+      line:"얇고 깔끔한 라인에 반창고·별 같은 스티커적 요소를 섞습니다.",
+      color:"네이비 배경에 빙하색. 흰색을 선과 하이라이트로 다시 씁니다.",
+      comp:"화면을 가득 채운 반투명 거인 뒤에 소년을 세우는 레이어 합성. 정면 대칭.",
+      light:"별과 달에서 오는 차가운 광. 인물은 실루엣처럼 밝게 뜹니다.",
+      note:"활과 화살을 든 소년이 거대한 반투명 거인의 얼굴과 손 앞에 서 있는 장면. 밤하늘에 달과 별이 떠 있습니다.",
+      weapon:"키워드는 상처. 아픔을 겪고도 그 속에서 자신을 성장시키며 나아간다는 뜻을 활과 화살, 달로 표현했습니다.",
+      links:[{t:"X @from_jinho",u:"https://x.com/from_jinho"},{t:"Instagram",u:"https://www.instagram.com/from_jinho/"}],
+      prompt:"anime illustration, boy with bow and bandaged arms standing before a giant translucent white figure, starry navy sky, floating pale moons, layered surreal composition, icy blue palette, clean line art, hopeful and melancholic"
+    },
+    {
+      id:"jjajan", name:"짜잔", family:"코믹·데코형",
+      oneLiner:"모카 한 색으로 리본과 고양이발을 포장하는 데코 작가",
+      quote:"리듬게임과 마법소년을 합쳐 독특한 조화를 만들었습니다.",
+      palette:["#87684F","#BC9E74","#EAE3DB","#463223","#6B533F"],
+      tags:["마법소년","리듬게임","리본","고양이발","카페","모노톤"],
+      line:"둥글고 부드러운 선. 장식 요소는 두꺼운 테두리로 스티커처럼.",
+      color:"모카·라떼 단색조에 크림. 색을 거의 쓰지 않고 명도로만 나눕니다.",
+      comp:"비스듬히 누운 인물을 화면 가득. 창문·펜던트·인형으로 사방을 채웁니다.",
+      light:"부드러운 창가 빛. 그림자는 갈색으로만.",
+      note:"리본으로 포장된 듯한 소년이 카페 창가에 누워 있는 장면. 고양이 인형과 하트 말풍선이 장식처럼 붙습니다.",
+      weapon:"고양이발을 아이템으로 한 대포. 발톱은 날카로워서 충분히 무기가 될 수 있다는 발상입니다.",
+      links:[{t:"X @zzajan0721",u:"https://x.com/zzajan0721"},{t:"Postype",u:"https://www.postype.com/@zzajan0721"}],
+      prompt:"decorative anime illustration, boy wrapped in giant ribbon lying by a cafe window, cat mascot plush, heart speech bubble, mocha latte monochrome, sticker-like thick outlines, cozy and cute"
+    },
+    {
+      id:"jjomoi", name:"쪼모이", family:"코믹·데코형",
+      oneLiner:"동물과 토속 정서를 만화 말풍선으로 굴리는 웹툰 작가",
+      quote:"자연과 동물을 사랑합니다",
+      palette:["#725544","#332928","#EBDDD9","#947B6D","#6E7B5A"],
+      tags:["토속","동물","개그","중식도","말풍선","부엌"],
+      line:"만화적인 굵기 변화. 표정은 과장하고 소품은 담백하게.",
+      color:"올리브와 브라운의 낮은 채도. 피부만 살짝 밝게.",
+      comp:"가로로 나란히 세 명을 앉히고 말풍선으로 대화를 배치. 아래에 개그 한 방.",
+      light:"실내의 고른 빛. 그림자로 분위기를 만들지 않습니다.",
+      note:"부엌에서 생선을 두고 티격태격하는 세 사람. 여우 귀 소년, 식칼을 든 회색 머리 소년, 포크를 든 소녀.",
+      weapon:"일상적이고 편안한 중식도. 드는 사람의 의도에 따라 위협이 될 수도, 아닐 수도 있다는 해석입니다.",
+      links:[{t:"X @JJomoi4",u:"https://x.com/JJomoi4"}],
+      prompt:"comic webtoon panel, three characters bickering over a fish in a kitchen, fox-eared boy, gray-haired boy with a cleaver, girl with a fork, speech bubbles, muted olive brown palette, humorous cozy mood"
+    },
+    {
+      id:"chaechae", name:"채채", family:"코믹·데코형",
+      oneLiner:"만화 컷과 네온으로 그로테스크 SF를 밀어붙이는 작가",
+      quote:"소년과 인장을 사랑합니다.",
+      palette:["#2F4C82","#617CA3","#BFC597","#FF4D8D","#292420"],
+      tags:["외계인","광선총","SF","그로테스크","만화컷","네온"],
+      line:"만화 컷 테두리와 굵은 외곽선. 효과음과 코드 텍스트가 화면을 채웁니다.",
+      color:"청보라 본체에 애시드그린과 네온핑크 연기. 고채도 대비.",
+      comp:"정면 클로즈업에 노란 폭발 효과와 가격 태그를 겹친 만화 한 컷.",
+      light:"네온 발광과 스크린 라이트. 얼굴은 차갑게, 소품은 초록으로 빛납니다.",
+      note:"안경 소년이 눈알이 달린 유기체 광선총을 든 장면. 미쳤네! 하는 효과음과 20,040,510달러 가격 태그가 붙습니다.",
+      weapon:"SF와 시리어스, 약간의 코믹함을 담은 외계인 콘셉트. 매끄럽던 광선총이 공격받아 그로테스크해졌습니다.",
+      links:[{t:"X @88888chae",u:"https://x.com/88888chae"}],
+      prompt:"manga panel illustration, boy with glasses holding a grotesque organic ray gun with an eyeball, comic explosion sfx, price tag overlay, blue violet palette with acid green and neon pink smoke, cyberpunk body horror, high contrast"
+    }
+  ];
+
+  var LEARN = [
+    {id:"l1", t:"색면으로 명암 정리하기", d:"3O·ACID·hiro처럼 그림자를 그라데이션 대신 색면으로 끊으면 AI 프롬프트에서도 결과가 훨씬 깔끔해집니다. flat color blocking, hard shadow edges."},
+    {id:"l2", t:"림라이트 한 줄로 온도 바꾸기", d:"마윶·윤서오처럼 쿨톤 전체에 코랄·푸른 빛을 테두리에만 넣으면 인물이 배경에서 떠 보입니다. rim light, backlight glow."},
+    {id:"l3", t:"여백을 두려워하지 않기", d:"깨갱·꽉찬처럼 화면을 비우거나 UI로 채우면 시선이 한 점에 고정됩니다. huge negative space, minimal composition."},
+    {id:"l4", t:"소품으로 이야기 심기", d:"김틸린의 카메라, 꽉찬의 방망이, 채채의 광선총처럼 손에 쥔 물건 하나가 서사를 대신합니다. prop storytelling."},
+    {id:"l5", t:"스케일 대비 구도", d:"3O·진호처럼 거대한 것을 뒤에 두고 소년을 작게 두면 감정이 커집니다. giant figure behind, low angle, scale contrast."},
+    {id:"l6", t:"제한 팔레트 실험", d:"hiro의 3색, 짜잔의 모카 단색처럼 색 수를 3개 이하로 줄여 그려 보기. limited palette, two-tone print."}
+  ];
+
+  var MEMBER = [
+    {n:"3O", fam:"애니메 작화형", line:"하드엣지", color:"플랫 셀", comp:"로우앵글 스케일", tone:"라일락+레몬"},
+    {n:"ACID", fam:"애니메 작화형", line:"굵은 잉크", color:"흑백+네온", comp:"포스터형 대각", tone:"모노+마젠타"},
+    {n:"hiro", fam:"그래픽·포스터형", line:"거친 잉크", color:"3색 인쇄", comp:"클로즈업+여백", tone:"레드 3색"},
+    {n:"김틸린", fam:"페인터리 세미리얼", line:"선 없음", color:"붓 터치", comp:"정면 클로즈업", tone:"와인레드"},
+    {n:"깨갱", fam:"그래픽·포스터형", line:"흑연 스크리블", color:"무채색", comp:"여백 미니멀", tone:"흑연+흰 종이"},
+    {n:"꽉찬", fam:"그래픽·포스터형", line:"얇은 선", color:"저채도 면", comp:"CCTV 프레임", tone:"올리브+적갈"},
+    {n:"마윶", fam:"애니메 작화형", line:"매끈한 라인", color:"부드러운 셀", comp:"부감 군중", tone:"블루그레이+코랄"},
+    {n:"시신", fam:"페인터리 세미리얼", line:"회화적 덩어리", color:"두꺼운 터치", comp:"이인 교차", tone:"크림+주황"},
+    {n:"윤서오", fam:"페인터리 세미리얼", line:"뭉갠 형태", color:"발광 페인팅", comp:"대각 총열", tone:"코발트"},
+    {n:"진호", fam:"애니메 작화형", line:"얇은 라인", color:"수채 셀 혼합", comp:"레이어 대칭", tone:"네이비+빙하"},
+    {n:"짜잔", fam:"코믹·데코형", line:"둥근 선", color:"모노톤", comp:"비스듬한 전신", tone:"모카"},
+    {n:"쪼모이", fam:"코믹·데코형", line:"만화 굵기", color:"담백한 채색", comp:"가로 병렬+말풍선", tone:"올리브브라운"},
+    {n:"채채", fam:"코믹·데코형", line:"만화 컷", color:"네온+고채도", comp:"컷 분할+효과음", tone:"청보라+애시드"}
+  ];
+
+  var STORAGE_FAV = "ia.fav.v1";
+  var STORAGE_MEMO = "ia.memo.v1";
+  var STORAGE_DRAWER = "ia.drawer.v1";
+  var STORAGE_LEARN = "ia.learn.v1";
+
+  var toastEl = document.getElementById("toast");
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    setTimeout(function(){ toastEl.classList.remove("show"); }, 1700);
+  }
+  function copyText(t){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ showToast("클립보드에 복사했어요"); }, function(){ showToast("복사에 실패했어요"); });
+    }else{
+      showToast("이 브라우저에서는 복사가 안 돼요");
+    }
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; });
+  }
+  function loadJSON(key, fallback){
+    try{ return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }catch(e){ return fallback; }
+  }
+  function saveJSON(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+  }
+
+  // Theme
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", cur);
+    try{ localStorage.setItem("ia.theme", cur); }catch(e){}
+  });
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".tab-btn").forEach(function(x){ x.classList.remove("active"); });
+      document.querySelectorAll(".panel").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      document.getElementById("tab-" + b.dataset.tab).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // Chips
+  var TAG_LIST = ["전체","로우앵글","색면분할","림라이트","역광","로우키","붓터치","여백","타이포그래피","만화컷","모노톤","3색인쇄","CCTV","중성적소년","소년병","인외"];
+  var activeTag = "전체";
+  var favOnly = false;
+
+  function renderChips(){
+    var wrap = document.getElementById("tagChips");
+    wrap.innerHTML = "";
+    TAG_LIST.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (t === activeTag ? " active" : "");
+      b.textContent = t;
+      b.addEventListener("click", function(){ activeTag = t; renderChips(); renderArtists(); });
+      wrap.appendChild(b);
+    });
+  }
+
+  var favs = loadJSON(STORAGE_FAV, {});
+  var memos = loadJSON(STORAGE_MEMO, {});
+
+  function renderArtists() {
+    var q = (document.getElementById("artistSearch").value || "").trim().toLowerCase();
+    var grid = document.getElementById("artistGrid");
+    grid.innerHTML = "";
+    var shown = 0;
+
+    ARTISTS.forEach(function(a){
+      var hay = [a.name, a.oneLiner, a.note, a.weapon, a.quote, a.tags.join(" "), a.family].join(" ").toLowerCase();
+      if(q && hay.indexOf(q) === -1) return;
+      if(activeTag !== "전체" && a.tags.indexOf(activeTag) === -1) return;
+      if(favOnly && !favs[a.id]) return;
+      shown++;
+
+      var el = document.createElement("article");
+      el.className = "card";
+
+      var swHtml = a.palette.map(function(c){
+        return '<button class="sw" type="button" style="background:' + c + '" title="' + c + ' 클릭해서 복사"><span>' + c.replace("#","") + '</span></button>';
+      }).join("");
+      var tagHtml = a.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("");
+      var linkHtml = a.links.map(function(l){
+        return '<a class="link-pill" href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' + esc(l.t) + ' ↗</a>';
+      }).join("");
+
+      el.innerHTML =
+        '<div class="card-head">' +
+          '<h3>' + esc(a.name) + (favs[a.id] ? ' <span style="color:var(--lemon)">★</span>' : '') + '</h3>' +
+          '<span class="badge">' + esc(a.family) + '</span>' +
+        '</div>' +
+        '<p class="one-line">' + esc(a.oneLiner) + '</p>' +
+        '<p class="quote-line">' + esc(a.quote) + '</p>' +
+        '<div class="swatches">' + swHtml + '</div>' +
+        '<div class="tags">' + tagHtml + '</div>' +
+        '<div class="detail">' +
+          '<div><b>선</b> · ' + esc(a.line) + '</div>' +
+          '<div><b>채색</b> · ' + esc(a.color) + '</div>' +
+          '<div><b>구도</b> · ' + esc(a.comp) + '</div>' +
+          '<div><b>조명</b> · ' + esc(a.light) + '</div>' +
+        '</div>' +
+        '<p class="note"><b>대표작</b> · ' + esc(a.note) + '</p>' +
+        '<p class="note"><b>무기 해석</b> · ' + esc(a.weapon) + '</p>' +
+        '<div class="links">' + linkHtml + '</div>' +
+        '<div class="card-actions">' +
+          '<button class="btn primary copy-prompt" type="button">🎯 AI 프롬프트 복사</button>' +
+          '<button class="btn fav-btn' + (favs[a.id] ? ' star-on' : '') + '" type="button">' + (favs[a.id] ? '★ 즐겨찾기' : '☆ 즐겨찾기') + '</button>' +
+          '<button class="btn memo-btn" type="button">📝 메모</button>' +
+        '</div>' +
+        '<div class="memo-wrap' + (memos[a.id] ? ' open' : '') + '">' +
+          '<textarea class="memo-ta" placeholder="이 작가에게서 가져갈 점, 따라 그려볼 요소...">' + esc(memos[a.id] || "") + '</textarea>' +
+          '<div class="memo-save">입력하면 자동 저장돼요</div>' +
+        '</div>';
+
+      el.querySelectorAll(".sw").forEach(function(btn){
+        btn.addEventListener("click", function(){ copyText(btn.getAttribute("title").split(" ")[0]); });
+      });
+      el.querySelector(".copy-prompt").addEventListener("click", function(){ copyText(a.prompt); });
+      el.querySelector(".fav-btn").addEventListener("click", function(){
+        if(favs[a.id]){ delete favs[a.id]; } else { favs[a.id] = true; }
+        saveJSON(STORAGE_FAV, favs);
+        renderArtists();
+      });
+      var memoWrap = el.querySelector(".memo-wrap");
+      el.querySelector(".memo-btn").addEventListener("click", function(){ memoWrap.classList.toggle("open"); });
+      var ta = el.querySelector(".memo-ta");
+      ta.addEventListener("input", function(){
+        if(ta.value.trim()){ memos[a.id] = ta.value; } else { delete memos[a.id]; }
+        saveJSON(STORAGE_MEMO, memos);
+      });
+
+      grid.appendChild(el);
+    });
+
+    document.getElementById("countLine").textContent = shown + "명 표시 중 · 전체 " + ARTISTS.length + "명 · 즐겨찾기 " + Object.keys(favs).length + "명";
+    if(!shown){
+      var empty = document.createElement("p");
+      empty.className = "count-line";
+      empty.textContent = "조건에 맞는 작가가 없어요. 검색어나 태그를 바꿔 보세요.";
+      grid.appendChild(empty);
+    }
+  }
+
+  document.getElementById("artistSearch").addEventListener("input", renderArtists);
+  document.getElementById("favOnlyBtn").addEventListener("click", function(){
+    favOnly = !favOnly;
+    this.classList.toggle("active", favOnly);
+    this.textContent = favOnly ? "⭐ 즐겨찾기만 (켜짐)" : "⭐ 즐겨찾기만";
+    renderArtists();
+  });
+
+  // Matrix
+  var mbody = document.getElementById("matrixBody");
+  MEMBER.forEach(function(m){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td><b>" + esc(m.n) + "</b></td><td>" + esc(m.fam) + "</td><td>" + esc(m.line) + "</td><td>" + esc(m.color) + "</td><td>" + esc(m.comp) + "</td><td>" + esc(m.tone) + "</td>";
+    mbody.appendChild(tr);
+  });
+
+  // Learn checklist
+  var learnState = loadJSON(STORAGE_LEARN, {});
+  function renderLearn(){
+    var wrap = document.getElementById("learnWrap");
+    wrap.innerHTML = "";
+    LEARN.forEach(function(item){
+      var label = document.createElement("label");
+      label.className = "chk";
+      label.innerHTML = '<input type="checkbox" ' + (learnState[item.id] ? 'checked' : '') + '><div><b>' + esc(item.t) + '</b><br>' + esc(item.d) + '</div>';
+      label.querySelector("input").addEventListener("change", function(e){
+        if(e.target.checked){ learnState[item.id] = true; } else { delete learnState[item.id]; }
+        saveJSON(STORAGE_LEARN, learnState);
+      });
+      wrap.appendChild(label);
+    });
+  }
+  document.getElementById("resetLearnBtn").addEventListener("click", function(){
+    learnState = {};
+    saveJSON(STORAGE_LEARN, learnState);
+    renderLearn();
+    showToast("체크를 초기화했어요");
+  });
+
+  // Drawer
+  var drawer = loadJSON(STORAGE_DRAWER, []);
+  function renderDrawer(){
+    var q = (document.getElementById("drawerSearch").value || "").trim().toLowerCase();
+    var list = document.getElementById("drawerList");
+    list.innerHTML = "";
+    var shown = 0;
+    drawer.forEach(function(it){
+      var hay = [it.name, it.style, it.tags, it.memo, it.link].join(" ").toLowerCase();
+      if(q && hay.indexOf(q) === -1) return;
+      shown++;
+      var el = document.createElement("div");
+      el.className = "drawer-item";
+      el.innerHTML =
+        '<h4><span>' + esc(it.name) + '</span><span style="font-weight:500;font-size:11.5px;color:var(--muted)">' + esc(it.tags || "") + '</span></h4>' +
+        (it.style ? '<p><b>화풍</b> · ' + esc(it.style) + '</p>' : '') +
+        (it.memo ? '<p>' + esc(it.memo) + '</p>' : '') +
+        (it.link ? '<p><a href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">' + esc(it.link) + ' ↗</a></p>' : '') +
+        '<div class="card-actions">' +
+          '<button class="btn d-edit" type="button">수정</button>' +
+          '<button class="btn danger d-del" type="button">삭제</button>' +
+        '</div>';
+      el.querySelector(".d-edit").addEventListener("click", function(){
+        document.getElementById("dEditId").value = it.id;
+        document.getElementById("dName").value = it.name || "";
+        document.getElementById("dStyle").value = it.style || "";
+        document.getElementById("dLink").value = it.link || "";
+        document.getElementById("dTags").value = it.tags || "";
+        document.getElementById("dMemo").value = it.memo || "";
+        document.getElementById("dSaveBtn").textContent = "수정 저장";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      el.querySelector(".d-del").addEventListener("click", function(){
+        if(!confirm(it.name + " 항목을 지울까요?")) return;
+        drawer = drawer.filter(function(x){ return x.id !== it.id; });
+        saveJSON(STORAGE_DRAWER, drawer);
+        renderDrawer();
+        showToast("지웠어요");
+      });
+      list.appendChild(el);
+    });
+    if(!shown){
+      var p = document.createElement("p");
+      p.className = "count-line";
+      p.textContent = "아직 담아 둔 레퍼런스가 없어요. 위에서 첫 작가를 추가해 보세요.";
+      list.appendChild(p);
+    }
+  }
+  function clearForm(){
+    document.getElementById("dEditId").value = "";
+    document.getElementById("dName").value = "";
+    document.getElementById("dStyle").value = "";
+    document.getElementById("dLink").value = "";
+    document.getElementById("dTags").value = "";
+    document.getElementById("dMemo").value = "";
+    document.getElementById("dSaveBtn").textContent = "저장";
+  }
+  document.getElementById("dSaveBtn").addEventListener("click", function(){
+    var name = document.getElementById("dName").value.trim();
+    if(!name){ showToast("작가나 출처를 적어 주세요"); return; }
+    var item = {
+      id: document.getElementById("dEditId").value || ("ref-" + Date.now()),
+      name: name,
+      style: document.getElementById("dStyle").value.trim(),
+      link: document.getElementById("dLink").value.trim(),
+      tags: document.getElementById("dTags").value.trim(),
+      memo: document.getElementById("dMemo").value.trim()
+    };
+    var idx = -1;
+    drawer.forEach(function(x, i){ if(x.id === item.id) idx = i; });
+    if(idx > -1){ drawer[idx] = item; } else { drawer.unshift(item); }
+    saveJSON(STORAGE_DRAWER, drawer);
+    clearForm();
+    renderDrawer();
+    showToast("저장했어요");
+  });
+  document.getElementById("dCancelBtn").addEventListener("click", clearForm);
+  document.getElementById("drawerSearch").addEventListener("input", renderDrawer);
+
+  renderChips();
+  renderArtists();
+  renderLearn();
+  renderDrawer();
+
+  // Shared Atelier Sync
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbycBeEfuSastU5Vj52OqKh-ULce6eHFr_Aq9lsMn8lDj_z2cUk8NkFyg3CGiO5yFIjjcg/exec";
+  var SITE_KEY = "illustration-atelier";
+  var PREFIXES = ["ia."];
+  var PIN_KEY = "atelier.syncPin";
+  var btn = document.getElementById("atelierSyncBtn");
+  var modal = document.getElementById("atelierSyncModal");
+  var closeBtn = document.getElementById("asClose");
+  var pinEl = document.getElementById("asPin");
+  var upBtn = document.getElementById("asUpload");
+  var downBtn = document.getElementById("asDownload");
+  var statusEl = document.getElementById("asStatus");
+
+  function setStatus(msg, isErr){
+    statusEl.textContent = msg;
+    statusEl.style.color = isErr ? "#ff7b7b" : "#8ee6a8";
+  }
+  function getPin(){
+    var v = (pinEl.value || "").trim();
+    if(v){ try{ localStorage.setItem(PIN_KEY, v); }catch(e){} }
+    return v;
+  }
+  function collectData(){
+    var out = {};
+    for(var i=0; i<localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(!k) continue;
+      for(var j=0; j<PREFIXES.length; j++){
+        if(k.indexOf(PREFIXES[j]) === 0){ out[k] = localStorage.getItem(k); break; }
+      }
+    }
+    return out;
+  }
+  btn.addEventListener("click", function(){
+    try{ pinEl.value = localStorage.getItem(PIN_KEY) || ""; }catch(e){}
+    statusEl.textContent = "";
+    modal.classList.add("open");
+  });
+  closeBtn.addEventListener("click", function(){ modal.classList.remove("open"); });
+  modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("open"); });
+
+  upBtn.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ setStatus("PIN을 입력해 주세요.", true); return; }
+    setStatus("클라우드에 저장하는 중...", false);
+    fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "set", pin: pin, site: SITE_KEY, payload: { keys: collectData() } })
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if(!res.ok) throw new Error(res.error || "저장 실패");
+      setStatus("저장 완료 (" + (res.updated_at || "방금") + ")", false);
+    }).catch(function(err){ setStatus("오류: " + (err.message || err), true); });
+  });
+
+  downBtn.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ setStatus("PIN을 입력해 주세요.", true); return; }
+    setStatus("클라우드에서 불러오는 중...", false);
+    fetch(EXEC_URL + "?action=get&pin=" + encodeURIComponent(pin) + "&site=" + encodeURIComponent(SITE_KEY))
+    .then(function(r){ return r.json(); }).then(function(res){
+      if(!res.ok) throw new Error(res.error || "불러오기 실패");
+      var keys = (res.payload && res.payload.keys) ? res.payload.keys : {};
+      var count = 0;
+      Object.keys(keys).forEach(function(k){
+        if(keys[k] !== null && keys[k] !== undefined){ localStorage.setItem(k, keys[k]); count++; }
+      });
+      setStatus("불러오기 완료 (" + count + "개 항목) · 새로고침합니다...", false);
+      setTimeout(function(){ location.reload(); }, 700);
+    }).catch(function(err){ setStatus("오류: " + (err.message || err), true); });
+  });
+})();
+</script>
+</body>
+</html>
