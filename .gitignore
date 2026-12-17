@@ -1,2 +1,5 @@
 refs/
+data/*
+!data/vault.enc.json
+.tmp/
 *.deb
