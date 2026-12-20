@@ -412,12 +412,12 @@ footer.foot{color:var(--muted);font-size:12px;padding:18px 0 8px;border-top:1px 
 html,body{min-height:100%}
 [hidden]{display:none !important}
 body.lb-open{overflow:hidden}
-.lock{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px;
+.lock{position:relative;z-index:auto;min-height:calc(100vh - 46px);display:flex;align-items:center;justify-content:center;padding:22px;
   background:radial-gradient(1100px 620px at 50% -12%, #1D2644 0%, #0C1018 58%, #06070B 100%)}
 .lock-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:radial-gradient(420px 420px at 12% 88%, rgba(147,167,255,.10), transparent 70%),
              radial-gradient(360px 360px at 88% 12%, rgba(231,215,95,.08), transparent 70%)}
-.lock-card{position:relative;width:100%;max-width:392px;background:linear-gradient(180deg,#161C2B 0%,#121724 100%);
+.lock-card{position:relative;width:100%;max-width:440px;background:linear-gradient(180deg,#161C2B 0%,#121724 100%);
   border:1px solid var(--line);border-radius:24px;padding:30px 24px 22px;text-align:center;
   box-shadow:0 40px 90px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04)}
 .lock-ic{font-size:30px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 6px 16px rgba(147,167,255,.35))}
@@ -437,10 +437,13 @@ body.lb-open{overflow:hidden}
 .lock-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#5F6A85;letter-spacing:.2px}
 .lock-foot code{font-size:10.5px;color:#7F8AA6}
 
-body:not(.unlocked) #atelierSyncBtn,
-body:not(.unlocked) #atelierSyncModal,
-body:not(.unlocked) #hwaniOwnerBadge,
-body:not(.unlocked) .toast{display:none !important}
+/* ===== 운영자 모드 게이트: 방문자(OFF)에는 패밀리 바·동기화·피드백 + 잠금 안내만 ===== */
+html.hwani-owner #lockScreen{display:none !important}
+html:not(.hwani-owner) #app{display:none !important}
+.lock-steps{display:grid;gap:6px;margin-top:4px;font-size:12px;line-height:1.5;color:var(--muted);text-align:left}
+.lock-steps span{padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03)}
+.lock-sub code,.lock-steps code{font-family:var(--mono);font-size:11.5px;padding:1px 6px;border-radius:6px;
+  background:rgba(147,167,255,.14);color:var(--accent)}
 
 /* ===== 운영자 배지 / 헤더 ===== */
 .op-pill{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;
@@ -532,25 +535,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
 <!-- /HWANI_OWNER_GUARD_CSS -->
 </head>
 <body>
-<!-- ===== 운영자 로그인 잠금 ===== -->
-<div id="lockScreen" class="lock">
-  <div class="lock-bg" aria-hidden="true"></div>
-  <div class="lock-card">
-    <div class="lock-ic">🔒</div>
-    <h1 class="lock-title">운영자 전용 · 일러스트 아틀리에</h1>
-    <p class="lock-sub">소년찬가 13인 작가 도감 · 화풍 분석 · 원화 갤러리</p>
-    <form id="lockForm" autocomplete="off" novalidate>
-      <input id="lockPw" class="lock-input" type="password" placeholder="운영자 비밀번호" autocomplete="current-password" enterkeyhint="go" spellcheck="false">
-      <button id="lockBtn" class="lock-btn" type="submit">아틀리에 열기</button>
-    </form>
-    <div id="lockMsg" class="lock-msg" role="status" aria-live="polite"></div>
-    <label class="lock-remember"><input type="checkbox" id="lockRemember"> 이 브라우저에서 기억하기</label>
-    <div class="lock-foot">AES-256-GCM · PBKDF2-SHA256 · <code>data/vault.enc.json</code></div>
-  </div>
-</div>
-
-<!-- ===== 아틀리에 본문 (잠금 해제 후) ===== -->
-<div id="app" hidden>
+<!-- ===== 패밀리 바 (방문자·운영자 모두 표시) ===== -->
 <nav class="family-bar" aria-label="패밀리 사이트">
   <a class="family-link" href="https://whdhrdus07-beep.github.io/free-hub/">🎁 화니의 무료 한정 허브</a>
   <a class="family-link" href="https://whdhrdus07-beep.github.io/buildit-hub/">🗺️ 빌드잇 허브</a>
@@ -566,6 +551,25 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   <a class="family-link" href="https://blog.naver.com/whdhrdus07" target="_blank" rel="noopener noreferrer">📝 블로그</a>
 </nav>
 
+<!-- ===== 운영자 모드 OFF(방문자 화면) 안내 ===== -->
+<div id="lockScreen" class="lock">
+  <div class="lock-bg" aria-hidden="true"></div>
+  <div class="lock-card">
+    <div class="lock-ic" aria-hidden="true">🔒</div>
+    <h1 class="lock-title">🔒 운영자 전용 아카이브입니다</h1>
+    <p class="lock-sub">운영자 모드(<code>?owner=1</code> 또는 동기화 PIN 인증)를 켜면 별도 비밀번호 없이 바로 열립니다.</p>
+    <div class="lock-steps">
+      <span>① 주소 뒤에 <code>?owner=1</code> 을 붙여 열기</span>
+      <span>② 오른쪽 아래 <b>🔄 동기화</b> → 🔐 운영자 PIN 인증</span>
+      <span>③ <code>Ctrl/Cmd + Shift + P</code> · 패밀리 바 라벨 5번 클릭</span>
+    </div>
+    <div id="lockMsg" class="lock-msg" role="status" aria-live="polite"></div>
+    <div class="lock-foot">일러스트 아틀리에 · 소년찬가 13인 작가 도감 · 화풍 분석 · 원화 갤러리 78장</div>
+  </div>
+</div>
+
+<!-- ===== 아틀리에 본문 (운영자 모드 ON일 때만) ===== -->
+<div id="app" hidden>
 <div class="wrap">
   <header class="hero">
     <div>
@@ -576,7 +580,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     <div class="hero-actions">
       <a class="ghost-btn" href="https://tumblbug.com/childhymn1010" target="_blank" rel="noopener noreferrer">📕 프로젝트 페이지</a>
       <button class="theme-btn" id="themeBtn" type="button">🌗 테마 전환</button>
-      <button class="theme-btn lock-btn-top" id="lockTopBtn" type="button">🔒 잠그기</button>
+      <button class="theme-btn lock-btn-top" id="lockTopBtn" type="button">🔒 운영자 모드 끄기</button>
     </div>
   </header>
 
@@ -719,87 +723,27 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
 <script>
 (function(){
   "use strict";
-  var VAULT_URL = "data/vault.enc.json";
-  var KEY_S = "ia.k.session";
-  var KEY_L = "ia.k.persist";
-  var state = { v:null, media:{}, key:null, built:false };
-
-  /* ---------- 암호 유틸 (Web Crypto) ---------- */
-  function b64ToBytes(b64){
-    var bin = atob(b64), len = bin.length, out = new Uint8Array(len);
-    for(var i=0;i<len;i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function bytesToB64(bytes){
-    var s = "", chunk = 0x8000;
-    for(var i=0;i<bytes.length;i+=chunk){
-      s += String.fromCharCode.apply(null, bytes.subarray(i, i+chunk));
-    }
-    return btoa(s);
-  }
-  var envPromise = null;
-  function loadEnvelope(){
-    if(!envPromise){
-      envPromise = fetch(VAULT_URL, { cache:"no-store" }).then(function(r){
+  var VAULT_URL = "data/vault.json";
+  var state = { v:null, media:{}, built:false };
+  var vaultPromise = null;
+  function loadVault(){
+    if(!vaultPromise){
+      vaultPromise = fetch(VAULT_URL, { cache:"no-cache" }).then(function(r){
         if(!r.ok) throw new Error("vault " + r.status);
         return r.json();
       });
     }
-    return envPromise;
-  }
-  function deriveKey(pw, kdf){
-    var enc = new TextEncoder();
-    return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]).then(function(base){
-      return crypto.subtle.deriveKey(
-        { name:"PBKDF2", salt:b64ToBytes(kdf.salt), iterations:kdf.iterations, hash:"SHA-256" },
-        base, { name:"AES-GCM", length:256 }, true, ["decrypt"]);
-    });
-  }
-  function importKey(b64){
-    return crypto.subtle.importKey("raw", b64ToBytes(b64), { name:"AES-GCM", length:256 }, true, ["decrypt"]);
-  }
-  function decryptWith(key, env){
-    return crypto.subtle.decrypt(
-      { name:"AES-GCM", iv:b64ToBytes(env.cipher.iv), tagLength:(env.cipher.tagLength || 128) },
-      key, b64ToBytes(env.data)
-    ).then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+    return vaultPromise;
   }
 
-  /* ---------- 잠금 화면 ---------- */
+  /* ---------- 운영자 모드 ON/OFF 화면 (별도 비밀번호 없음) ---------- */
   var lockScreen = document.getElementById("lockScreen");
-  var lockForm = document.getElementById("lockForm");
-  var lockPw = document.getElementById("lockPw");
-  var lockBtn = document.getElementById("lockBtn");
   var lockMsg = document.getElementById("lockMsg");
-  var lockRemember = document.getElementById("lockRemember");
-
+  var opening = false;
   function msg(text, kind){
+    if(!lockMsg) return;
     lockMsg.textContent = text || "";
     lockMsg.className = "lock-msg" + (kind ? " " + kind : "");
-  }
-  function busy(on){
-    lockBtn.disabled = !!on;
-    lockPw.disabled = !!on;
-    lockBtn.textContent = on ? "복호화 중..." : "아틀리에 열기";
-  }
-  function storeKey(key, remember){
-    return crypto.subtle.exportKey("raw", key).then(function(buf){
-      var b64 = bytesToB64(new Uint8Array(buf));
-      try{
-        sessionStorage.setItem(KEY_S, b64);
-        if(remember) localStorage.setItem(KEY_L, b64);
-        else localStorage.removeItem(KEY_L);
-      }catch(e){}
-    });
-  }
-  function unlock(key, remember){
-    return loadEnvelope().then(function(env){
-      return decryptWith(key, env);
-    }).then(function(vault){
-      state.v = vault;
-      state.key = key;
-      return storeKey(key, remember);
-    });
   }
   function showApp(){
     state.built = true;
@@ -810,41 +754,30 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     renderAll();
     window.scrollTo(0,0);
   }
-  function fail(text){
-    busy(false);
-    msg(text || "비밀번호가 맞지 않습니다. 다시 확인해 주세요.", "err");
-    lockPw.value = "";
-    lockPw.focus();
-  }
-
-  lockForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var pw = lockPw.value;
-    if(!pw){ msg("비밀번호를 입력해 주세요.", "err"); lockPw.focus(); return; }
-    msg("");
-    busy(true);
-    loadEnvelope().then(function(env){
-      return deriveKey(pw, env.kdf).then(function(k){
-        return decryptWith(k, env).then(function(){ return k; });
-      });
-    }).then(function(k){
-      return unlock(k, lockRemember.checked);
-    }).then(function(){
-      busy(false);
-      document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  function openOwner(){
+    if(state.built){
+      lockScreen.hidden = true;
+      document.getElementById("app").hidden = false;
+      document.body.classList.add("unlocked");
+      msg("");
+      return;
+    }
+    if(opening) return;
+    opening = true;
+    msg("불러오는 중...");
+    loadVault().then(function(vault){
+      state.v = vault;
+      opening = false;
+      msg("");
       showApp();
     }).catch(function(err){
-      fail("비밀번호가 맞지 않습니다. 다시 확인해 주세요.");
+      opening = false;
+      msg("데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", "err");
+      console.error(err);
     });
-  });
-
+  }
   function lockNow(){
-    try{
-      sessionStorage.removeItem(KEY_S);
-      localStorage.removeItem(KEY_L);
-    }catch(e){}
-    Object.keys(state.media).forEach(function(k){ try{ URL.revokeObjectURL(state.media[k]); }catch(e){} });
-    state.media = {}; state.v = null; state.key = null; state.built = false;
+    state.media = {}; state.v = null; state.built = false;
     document.getElementById("artistGrid").innerHTML = "";
     document.getElementById("analysisBody").innerHTML = "";
     document.getElementById("drawerList").innerHTML = "";
@@ -852,25 +785,31 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     document.getElementById("app").hidden = true;
     document.body.classList.remove("unlocked");
     lockScreen.hidden = false;
-    lockPw.value = "";
     msg("");
-    busy(false);
     window.scrollTo(0,0);
   }
-
-  /* ---------- 첫 진입: 저장된 열쇠가 있으면 자동 해제 ---------- */
-  function boot(){
-    var stored = null;
-    try{ stored = sessionStorage.getItem(KEY_S) || localStorage.getItem(KEY_L); }catch(e){}
-    if(!stored) return;
-    msg("저장된 열쇠로 여는 중...");
-    importKey(stored).then(function(k){ return unlock(k, true); })
-      .then(function(){ msg(""); showApp(); })
-      .catch(function(){
-        try{ sessionStorage.removeItem(KEY_S); localStorage.removeItem(KEY_L); }catch(e){}
-        msg("");
-      });
+  function ownerOn(){
+    try{
+      if(document.documentElement.classList.contains("hwani-owner")) return true;
+      return localStorage.getItem("hwani_owner_mode") === "1";
+    }catch(e){ return false; }
   }
+  var ownerPrev = null;
+  function syncOwner(){
+    var on = ownerOn();
+    if(ownerPrev === null){ ownerPrev = on; if(on) openOwner(); return; }
+    if(on === ownerPrev) return;
+    ownerPrev = on;
+    if(on) openOwner(); else lockNow();
+  }
+  /* 운영자 모드가 바뀌면 새로고침 없이 바로 전환 (hwaniowner 이벤트 · html.hwani-owner 변화 감지) */
+  window.addEventListener("hwaniowner", syncOwner);
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(syncOwner, 0); });
+  else setTimeout(syncOwner, 0);
+  if(window.MutationObserver){
+    try{ new MutationObserver(syncOwner).observe(document.documentElement, { attributes:true, attributeFilter:["class"] }); }catch(e){}
+  }
+  syncOwner();
 
   /* ---------- 공용 유틸 ---------- */
   var toastEl = document.getElementById("toast");
@@ -894,20 +833,18 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
   }
 
-  /* ---------- 미디어(blob) 준비 ---------- */
+  /* ---------- 미디어(정적 자산) 준비 ---------- */
   function buildMedia(){
     var media = state.v.media || {};
+    state.media = {};
     Object.keys(media).forEach(function(path){
-      if(state.media[path]) return;
-      try{
-        var bytes = b64ToBytes(media[path].b64);
-        state.media[path] = URL.createObjectURL(new Blob([bytes], { type: media[path].mime || "image/webp" }));
-      }catch(e){ state.media[path] = ""; }
+      var m = media[path];
+      state.media[path] = (m && m.url) ? m.url : "";
     });
     var total = 0;
     state.v.artists.forEach(function(a){ total += a.image_count || (a.images ? a.images.length : 0); });
     document.getElementById("heroMeta").textContent =
-      "작가 " + state.v.artists.length + "인 · 원화 " + total + "장 · 잠금 해제됨 (" + (state.v.built || "") + " 수집)";
+      "작가 " + state.v.artists.length + "인 · 원화 " + total + "장 · 운영자 모드 (" + (state.v.built || "") + " 수집)";
   }
 
   /* ---------- 테마 / 탭 ---------- */
@@ -917,7 +854,10 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     try{ localStorage.setItem("ia.theme", cur); }catch(e){}
   });
   document.getElementById("lockTopBtn").addEventListener("click", function(){
-    if(confirm("아틀리에를 잠글까요? 저장된 열쇠가 지워져 다시 비밀번호를 입력해야 합니다.")) lockNow();
+    if(!confirm("운영자 모드를 끌까요? 방문자 화면(잠금 안내)으로 돌아갑니다.")) return;
+    try{ localStorage.setItem("hwani_owner_mode", "0"); }catch(e){}
+    try{ window.dispatchEvent(new Event("hwaniowner")); }catch(e){}
+    syncOwner();
   });
   document.querySelectorAll(".tab-btn").forEach(function(b){
     b.addEventListener("click", function(){
@@ -1786,13 +1726,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
 
   if(btn) btn.addEventListener("click", function(){ setTimeout(mRefreshInfo, 0); });
   /* ── MASTER_SYNC_END ── */
-  /* ---------- 시작 ---------- */
-  if(!(window.crypto && window.crypto.subtle)){
-    msg("이 브라우저는 암호화 복호화를 지원하지 않습니다. https 주소로 열어 주세요.", "err");
-    busy(true);
-    return;
-  }
-  boot();
+  /* ---------- 시작: 운영자 모드면 syncOwner()가 위에서 이미 화면을 엽니다 ---------- */
 })();
 </script>
 <!-- HWANI_SYNC_GUARD -->
@@ -2008,14 +1942,23 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     if(s === "0") return false;
     return lockOpen();
   }
+  var _lastOwner = null, _ownerRendering = false;
   function render(){
+    if(_ownerRendering) return isOwner();
+    _ownerRendering = true;
     var on = isOwner();
+    var prev = _lastOwner;
+    _lastOwner = on;
     var root = document.documentElement;
     if(on) root.classList.add("hwani-owner"); else root.classList.remove("hwani-owner");
     var els = document.querySelectorAll("[data-owner-only]");
     for(var i=0;i<els.length;i++){
       if(on){ els[i].removeAttribute("hidden"); els[i].hidden = false; }
       else { els[i].setAttribute("hidden",""); els[i].hidden = true; }
+    }
+    _ownerRendering = false;
+    if(prev !== null && prev !== on){
+      try{ window.dispatchEvent(new Event("hwaniowner")); }catch(e){}
     }
     return on;
   }

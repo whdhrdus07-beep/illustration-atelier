@@ -4,12 +4,12 @@
 
 `https://whdhrdus07-beep.github.io/illustration-atelier/`
 
-## 🔒 운영자 전용 잠금
+## 🔒 운영자 모드 게이트 (비밀번호 입력 없음)
 
-- 사이트를 열면 다크 톤 잠금 화면(`🔒 운영자 전용 · 일러스트 아틀리에`)만 보입니다.
-- 비밀번호를 넣으면 브라우저 Web Crypto(`crypto.subtle`)가 `data/vault.enc.json`을 복호화해 전체 화면을 그립니다.
-- 암호: **PBKDF2-SHA256(310,000회) → AES-256-GCM**. 비밀번호는 저장소에 없습니다.
-- 잠금 해제 상태는 `sessionStorage`에 열쇠로 보관하고, `이 브라우저에서 기억하기`를 켜면 `localStorage`에도 보관합니다. 상단 `🔒 잠그기`로 즉시 잠급니다.
+- 사이트를 열면 방문자 화면에는 패밀리 바 · `🔄 동기화` · `💬 피드백` 버튼과 `🔒 운영자 전용 아카이브입니다` 잠금 안내만 보입니다.
+- **운영자 모드**(`?owner=1`, `#owner`, `hwani_owner_mode=1`, 🔄 동기화 운영자 PIN 인증, `Ctrl/Cmd+Shift+P`, 패밀리 바 라벨 5번 클릭)를 켜면 별도 비밀번호 없이 바로 13인 작가 도감 · 78장 원화 · 분석 화면이 열립니다.
+- `hwaniowner` 이벤트와 `html.hwani-owner` 클래스 변화로 잠금 안내와 아틀리에 화면이 새로고침 없이 즉시 전환됩니다. 상단 `🔒 운영자 모드 끄기` 또는 `🔓 운영자 모드` 배지로 끕니다.
+- 데이터는 `data/vault.json`(평문, 약 84KB)과 `assets/artists/**` · `assets/project/**`(WebP 86장, 약 4.2MB)에서 바로 읽습니다. 이전 `data/vault.enc.json` 암호문은 저장소에서 제거했고 로컬 `.tmp/vault.enc.json.bak`에만 남겨 두었습니다.
 
 ## 탭
 1. **참여 일러스트레이터 도감** — 13인 카드. 작가명, 계열 배지, 화풍 한 줄, 대표 컬러 팔레트(클릭 복사), 키워드 태그, 선·채색·구도·조명, 대표작, 무기 해석, **원화 갤러리(썸네일 → 클릭 시 라이트박스, ←/→ 이동, 원본 게시물 링크)**, `📥 수집 정보`(플랫폼별 접근 결과·프로필 소개·저작권 표시), AI 프롬프트 복사, 즐겨찾기, 작가별 메모.
@@ -23,8 +23,8 @@
   - 2026-12-18: 텀블벅 프로젝트 페이지(https://tumblbug.com/childhymn1010)의 참여 작가 섹션에서 작가별 **프로필 그림** 1장 = 13장
   - 대표 커버 1장과 앤솔로지 미리보기 7장(표지 목업·펼친 면·로고·작가 썸네일 그리드·내지 미리보기·상세 사양·선물 구성)은 분석 탭 맨 위에 넣었습니다.
 - 프로젝트 페이지의 작가별 수록 페이지 2장은 이미 카드에 있던 참여작가 페이지와 같은 그림이라(픽셀 차이 0.2~0.8) 중복으로 보고 넣지 않았습니다. 판단은 `.tmp/build_project_images.py`가 지각 서명으로 자동으로 합니다.
-- 원본은 `refs/artists/{작가슬러그}/`, `refs/artists/{작가슬러그}/project/`, `refs/project/`(WebP, 최대 폭 760px)에 있고 **`.gitignore` 대상**입니다. 저장소에는 암호문만 올라갑니다.
-- 수집 메타데이터(작가·이미지 목록·출처 URL·설명)는 `data/artists_collected.json`(평문, gitignore)과 `data/vault.enc.json`(암호문, 커밋) 두 곳에 있습니다.
+- 원본은 `refs/artists/{작가슬러그}/`, `refs/artists/{작가슬러그}/project/`, `refs/project/`(WebP, 최대 폭 760px)에 있고 **`.gitignore` 대상**입니다. 사이트가 읽는 평문 사본은 `assets/`(커밋 대상)와 `data/vault.json`(커밋 대상)에 있습니다.
+- 수집 메타데이터(작가·이미지 목록·출처 URL·설명)는 `data/artists_collected.json`(평문, gitignore)과 `data/vault.json`(평문, 커밋)에 있습니다. 분석 탭의 프로젝트 이미지 8장도 `assets/project/`로 꺼내 HTML이 `assets/project/…` 경로를 가리킵니다.
 - 접근 결과는 카드의 `📥 수집 정보`에 그대로 적었습니다. 예: 쪼모이 X 계정은 게시물 3개·그림 0이라 텀블벅 2점만, 깨갱 인스타그램은 페이지 없음, 3O·진호 인스타그램은 게시물 0.
 
 ## 저작권
@@ -33,10 +33,11 @@
 - 김틸린·깨갱은 프로필에 `AI 학습 금지 / 무단 복제·편집 금지`를 명시하고 있습니다. 해당 작가 이미지는 AI 학습·생성에 쓰지 마세요.
 
 ## 구조
-- `index.html` — 잠금 화면 + 복호화 렌더러 + 카드/분석/서랍 UI. 데이터는 전부 vault에서 읽습니다.
-- `data/vault.enc.json` — 암호화된 전체 데이터(작가 정보·분석 HTML·원화 78장 base64, 약 7.3MB).
-- `refs/`, `data/artists_collected.json` — 작업용 원본, gitignore.
-- 즐겨찾기·메모·서랍 저장 키: `ia.fav.v1`, `ia.memo.v1`, `ia.drawer.v1`, `ia.learn.v1`, 테마 `ia.theme`. 상단 🔄 동기화(`atelier-sync.gs`, `site_key: "illustration-atelier"`).
+- `index.html` — 방문자 잠금 안내 + 운영자 모드 게이트 + 카드/분석/서랍 UI.
+- `data/vault.json` — 평문 전체 데이터(작가 정보·분석 HTML·원화 78장의 정적 경로, 약 84KB).
+- `assets/` — 원화 78장 + 프로젝트 이미지 8장 WebP(약 4.2MB).
+- `refs/`, `data/artists_collected.json`, `.tmp/` — 작업용 원본·평문 빌드 소스, gitignore.
+- 즐겨찾기·메모·서랍 저장 키: `ia.fav.v1`, `ia.memo.v1`, `ia.drawer.v1`, `ia.learn.v1`, 테마 `ia.theme`, 운영자 모드 `hwani_owner_mode`. 상단 🔄 동기화(`atelier-sync.gs`, `site_key: "illustration-atelier"`).
 
 ## 출처
 - 작가 이름·SNS·소개 문구·무기 해석: 텀블벅 프로젝트 페이지의 작가 소개 카드와 각 작가의 공개 프로필(2026-12-18 확인). 프로젝트 수치(3,158,000원·263%·121명·12-18 23:59 마감)도 같은 날 확인.
