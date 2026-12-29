@@ -1,5 +1,8 @@
 refs/
 data/*
-!data/vault.json
 .tmp/
 *.deb
+# 2026-12-29 보안 전환: 운영자 전용 vault 와 제3자 작가 작품(개인 열람용) 이미지는 공개 저장소에서 제외하고
+# 비공개 Drive(private_data key=illustration_vault) + PIN 인증으로만 내려받아요.
+assets/artists/
+assets/project/

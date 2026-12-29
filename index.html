@@ -438,7 +438,7 @@ body.lb-open{overflow:hidden}
 .lock-foot code{font-size:10.5px;color:#7F8AA6}
 
 /* ===== 운영자 모드 게이트: 방문자(OFF)에는 패밀리 바·동기화·피드백 + 잠금 안내만 ===== */
-html.hwani-owner #lockScreen{display:none !important}
+html.hwani-owner body.unlocked #lockScreen{display:none !important}
 html:not(.hwani-owner) #app{display:none !important}
 .lock-steps{display:grid;gap:6px;margin-top:4px;font-size:12px;line-height:1.5;color:var(--muted);text-align:left}
 .lock-steps span{padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03)}
@@ -579,7 +579,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   <div class="lock-card">
     <div class="lock-ic" aria-hidden="true">🔒</div>
     <h1 class="lock-title">🔒 운영자 전용 아카이브입니다</h1>
-    <p class="lock-sub">운영자 모드(<code>?owner=1</code> 또는 동기화 PIN 인증)를 켜면 별도 비밀번호 없이 바로 열립니다.</p>
+    <p class="lock-sub">운영자 모드(<code>?owner=1</code> 또는 🔄 동기화 PIN 인증)를 켜면 열리지만, 데이터는 <b>서버 PIN 인증</b>을 통과해야 받아요.</p>
     <div class="lock-steps">
       <span>① 주소 뒤에 <code>?owner=1</code> 을 붙여 열기</span>
       <span>② 오른쪽 아래 <b>🔄 동기화</b> → 🔐 운영자 PIN 인증</span>
@@ -750,16 +750,29 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
 <script>
 (function(){
   "use strict";
-  var VAULT_URL = "data/vault.json";
-  var state = { v:null, media:{}, built:false };
+  /* 🔐 vault.json·작품 이미지는 공개 저장소에 없어요. atelier-sync(private_data)에서
+     서버 PIN 검증을 통과했을 때만 illustration_vault(JSON + 이미지 data URL)를 받아 와요. */
+  var VAULT_EXEC = "https://script.google.com/macros/s/AKfycbycBeEfuSastU5Vj52OqKh-ULce6eHFr_Aq9lsMn8lDj_z2cUk8NkFyg3CGiO5yFIjjcg/exec";
+  var VAULT_KEY = "illustration_vault";
+  var state = { v:null, media:{}, mediaData:{}, analysisHtml:"", built:false };
   var vaultPromise = null;
+  function privSyncPin(){
+    try{ return String(localStorage.getItem("atelier.syncPin") || "").trim(); }catch(e){ return ""; }
+  }
   function loadVault(){
-    if(!vaultPromise){
-      vaultPromise = fetch(VAULT_URL, { cache:"no-cache" }).then(function(r){
+    if(vaultPromise) return vaultPromise;
+    var pin = privSyncPin();
+    if(!pin) return Promise.reject(new Error("pin_required"));
+    vaultPromise = fetch(VAULT_EXEC + "?action=private_data&key=" + VAULT_KEY + "&pin=" + encodeURIComponent(pin), { cache:"no-store" })
+      .then(function(r){
         if(!r.ok) throw new Error("vault " + r.status);
         return r.json();
+      })
+      .then(function(res){
+        if(!res || res.ok !== true || !res.data) throw new Error((res && res.error) || "vault_denied");
+        return res.data;
       });
-    }
+    vaultPromise.catch(function(){ vaultPromise = null; });
     return vaultPromise;
   }
 
@@ -792,19 +805,27 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
     if(opening) return;
     opening = true;
     msg("불러오는 중...");
-    loadVault().then(function(vault){
-      state.v = vault;
+    loadVault().then(function(pack){
+      state.v = (pack && pack.vault) ? pack.vault : pack;
+      state.mediaData = (pack && pack.mediaData) || {};
       opening = false;
       msg("");
       showApp();
     }).catch(function(err){
       opening = false;
-      msg("데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", "err");
+      var m = String((err && err.message) || "");
+      if(m === "pin_required"){
+        msg("🔐 서버 PIN 인증이 필요해요. 오른쪽 아래 🔄 동기화 → 🔐 운영자 PIN 인증을 한 번 해 주세요.", "err");
+      }else if(/일치하지 않|잠겼|_PIN|FOLDER_ID|비공개|찾지 못했|folder/i.test(m)){
+        msg("🔐 " + m + " — 🔄 동기화에서 운영자 PIN을 다시 인증해 주세요.", "err");
+      }else{
+        msg("데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", "err");
+      }
       console.error(err);
     });
   }
   function lockNow(){
-    state.media = {}; state.v = null; state.built = false;
+    state.media = {}; state.mediaData = {}; state.analysisHtml = ""; state.v = null; state.built = false;
     document.getElementById("artistGrid").innerHTML = "";
     document.getElementById("analysisBody").innerHTML = "";
     document.getElementById("drawerList").innerHTML = "";
@@ -831,6 +852,8 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
   }
   /* 운영자 모드가 바뀌면 새로고침 없이 바로 전환 (hwaniowner 이벤트 · html.hwani-owner 변화 감지) */
   window.addEventListener("hwaniowner", syncOwner);
+  /* PIN 인증이 새로 끝나 hwaniowner 가 다시 와도, 아직 데이터를 못 열었으면 다시 시도 */
+  window.addEventListener("hwaniowner", function(){ if(ownerOn() && !state.built) openOwner(); });
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(syncOwner, 0); });
   else setTimeout(syncOwner, 0);
   if(window.MutationObserver){
@@ -861,6 +884,10 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
   }
 
   /* ---------- 미디어(정적 자산) 준비 ---------- */
+  function mediaSrc(file){
+    var u = state.media[file] || "";
+    return state.mediaData[u] || u;
+  }
   function buildMedia(){
     var media = state.v.media || {};
     state.media = {};
@@ -868,6 +895,12 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
       var m = media[path];
       state.media[path] = (m && m.url) ? m.url : "";
     });
+    /* 분석 탭 HTML 의 assets/project/*.webp 도 비공개 payload 의 data URL 로 바꿔 끼워요 */
+    var html = state.v.analysis_html || "";
+    Object.keys(state.mediaData).forEach(function(k){
+      if(k.indexOf("assets/project/") === 0 && html.indexOf(k) >= 0) html = html.split(k).join(state.mediaData[k]);
+    });
+    state.analysisHtml = html;
     var total = 0;
     state.v.artists.forEach(function(a){ total += a.image_count || (a.images ? a.images.length : 0); });
     document.getElementById("heroMeta").textContent =
@@ -916,7 +949,7 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
     if(!a) return;
     var im = a.images[lbSet.index];
     if(!im) return;
-    lbImg.src = state.media[im.file] || "";
+    lbImg.src = mediaSrc(im.file);
     lbImg.alt = im.caption || a.name;
     lbCap.textContent = im.caption || "";
     lbArtist.textContent = a.name + " · " + im.platform;
@@ -979,7 +1012,7 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
   function galleryHtml(a){
     if(!a.images || !a.images.length) return "";
     var thumbs = a.images.map(function(im, i){
-      var url = state.media[im.file] || "";
+      var url = mediaSrc(im.file);
       return '<button class="thumb" type="button" data-i="' + i + '" title="' + esc(im.caption) + '">' +
                '<img loading="lazy" src="' + url + '" alt="' + esc(a.name + " 원화 " + (i+1)) + '">' +
              '</button>';
@@ -1131,7 +1164,7 @@ html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
   }
   function renderAnalysis(){
     var body = document.getElementById("analysisBody");
-    body.innerHTML = state.v.analysis_html || "";
+    body.innerHTML = state.analysisHtml || state.v.analysis_html || "";
     var mbody = document.getElementById("matrixBody");
     if(mbody){
       (state.v.member || []).forEach(function(m){
